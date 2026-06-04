@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anjana KG — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0d0d0f;
+  --bg2:#141417;
+  --bg3:#1a1a1f;
+  --border:#2a2a32;
+  --accent:#7c6af7;
+  --accent2:#a78bfa;
+  --text:#f0eef8;
+  --muted:#888899;
+  --green:#4ade80;
+  --teal:#2dd4bf;
+  --coral:#f87171;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2.5rem;
+  background:rgba(13,13,15,0.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:'DM Serif Display',serif;
+  font-size:1.2rem;
+  letter-spacing:.01em;
+  color:var(--text);
+}
+.logo span{color:var(--accent2);font-style:italic}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{
+  font-size:13px;font-weight:500;
+  color:var(--muted);letter-spacing:.06em;text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--text)}
+.hire-btn{
+  background:var(--accent);color:#fff;
+  padding:.45rem 1.2rem;border-radius:99px;
+  font-size:13px;font-weight:600;
+  transition:opacity .2s;
+}
+.hire-btn:hover{opacity:.85}
+
+.hero{
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:3rem;
+  padding:6rem 2.5rem 4rem;
+  max-width:1100px;margin:0 auto;
+}
+.hero-tag{
+  display:inline-block;
+  background:rgba(124,106,247,.15);
+  color:var(--accent2);
+  border:1px solid rgba(124,106,247,.3);
+  border-radius:99px;
+  padding:.3rem 1rem;
+  font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(2.2rem,4vw,3.4rem);
+  line-height:1.12;
+  letter-spacing:-.01em;
+  margin-bottom:1.2rem;
+}
+.hero h1 em{color:var(--accent2);font-style:italic}
+.hero-sub{
+  color:var(--muted);font-size:1rem;line-height:1.8;
+  margin-bottom:2rem;max-width:480px;
+}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--accent);color:#fff;
+  padding:.65rem 1.6rem;border-radius:8px;
+  font-weight:600;font-size:14px;
+  transition:transform .15s,opacity .2s;
+  display:inline-block;
+}
+.btn-primary:hover{opacity:.88;transform:translateY(-1px)}
+.btn-ghost{
+  border:1px solid var(--border);color:var(--muted);
+  padding:.65rem 1.6rem;border-radius:8px;
+  font-weight:500;font-size:14px;
+  transition:border-color .2s,color .2s;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--text)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:2.5rem;
+  border-top:1px solid var(--border);padding-top:2rem;
+}
+.stat-num{
+  font-family:'DM Serif Display',serif;
+  font-size:2rem;color:var(--text);
+}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:.15rem}
+
+.hero-visual{
+  position:relative;display:flex;align-items:center;justify-content:center;
+}
+.avatar-ring{
+  width:280px;height:280px;border-radius:50%;
+  border:2px solid rgba(124,106,247,.4);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+  animation:spin 18s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.avatar-inner{
+  width:240px;height:240px;border-radius:50%;
+  background:linear-gradient(135deg,#1e1b3a,#1a1a2e);
+  border:1px solid rgba(124,106,247,.25);
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 18s linear infinite reverse;
+  font-family:'DM Serif Display',serif;
+  font-size:4rem;color:var(--accent2);
+}
+.dot{
+  position:absolute;width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.dot:nth-child(1){top:0;left:50%;transform:translateX(-50%)}
+.dot:nth-child(2){top:50%;right:0;transform:translateY(-50%)}
+.dot:nth-child(3){bottom:0;left:50%;transform:translateX(-50%)}
+.tag-float{
+  position:absolute;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:8px;padding:.4rem .8rem;
+  font-size:12px;font-weight:600;letter-spacing:.03em;
+  white-space:nowrap;
+}
+.tf1{top:10%;left:-20px;color:var(--green)}
+.tf2{bottom:20%;right:-30px;color:var(--teal)}
+.tf3{bottom:5%;left:0;color:var(--coral)}
+
+section{padding:4rem 2.5rem;max-width:1100px;margin:0 auto}
+.section-label{
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:1rem;
+}
+.section-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(1.6rem,3vw,2.2rem);
+  margin-bottom:.5rem;line-height:1.2;
+}
+
+.skills-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;margin-top:2rem;
+}
+.skill-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.4rem;
+  transition:border-color .2s,transform .2s;
+}
+.skill-card:hover{border-color:rgba(124,106,247,.5);transform:translateY(-2px)}
+.skill-icon{font-size:1.4rem;margin-bottom:.8rem}
+.skill-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{
+  font-size:11px;padding:.2rem .6rem;border-radius:5px;
+  background:rgba(124,106,247,.12);color:var(--accent2);
+  font-weight:500;
+}
+
+.projects-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:1.2rem;margin-top:2rem;
+}
+.project-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:14px;padding:1.6rem;
+  transition:border-color .25s,transform .25s;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';position:absolute;inset:0;
+  opacity:0;transition:opacity .3s;
+  background:radial-gradient(circle at top left,rgba(124,106,247,.07),transparent 60%);
+}
+.project-card:hover{border-color:rgba(124,106,247,.5);transform:translateY(-3px)}
+.project-card:hover::before{opacity:1}
+.proj-domain{
+  display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;
+  text-transform:uppercase;padding:.25rem .7rem;border-radius:5px;
+  margin-bottom:1rem;
+}
+.d-ecomm{background:rgba(124,106,247,.15);color:var(--accent2)}
+.d-insurance{background:rgba(45,212,191,.12);color:var(--teal)}
+.d-health{background:rgba(74,222,128,.12);color:var(--green)}
+.proj-title{
+  font-family:'DM Serif Display',serif;
+  font-size:1.25rem;margin-bottom:.6rem;
+}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.proj-tech{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.proj-tech span{
+  font-size:11px;padding:.2rem .6rem;border-radius:5px;
+  background:var(--bg3);border:1px solid var(--border);
+  color:var(--muted);font-weight:500;
+}
+.proj-bullets{list-style:none;padding:0}
+.proj-bullets li{
+  font-size:12.5px;color:var(--muted);padding:.3rem 0;
+  padding-left:1.2rem;position:relative;line-height:1.6;
+}
+.proj-bullets li::before{
+  content:'→';position:absolute;left:0;
+  color:var(--accent2);font-size:11px;top:.32rem;
+}
+
+.timeline{margin-top:2rem;position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.timeline-item{position:relative;margin-bottom:2.5rem}
+.timeline-dot{
+  position:absolute;left:-2.35rem;top:.35rem;
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(124,106,247,.2);
+}
+.tl-header{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.tl-title{font-weight:600;font-size:15px;color:var(--text)}
+.tl-date{
+  font-size:12px;color:var(--accent2);font-weight:500;
+  background:rgba(124,106,247,.1);padding:.2rem .7rem;
+  border-radius:5px;white-space:nowrap;
+}
+.tl-company{font-size:13px;color:var(--muted);margin:.3rem 0 .8rem}
+.tl-bullets{list-style:none;padding:0}
+.tl-bullets li{
+  font-size:13px;color:var(--muted);padding:.3rem 0;
+  padding-left:1.1rem;position:relative;
+}
+.tl-bullets li::before{
+  content:'·';position:absolute;left:0;color:var(--accent2);font-size:1.2rem;top:-.1rem;
+}
+
+.contact-box{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:16px;padding:3rem;margin-top:2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:2rem;flex-wrap:wrap;
+}
+.contact-box h3{
+  font-family:'DM Serif Display',serif;
+  font-size:1.8rem;margin-bottom:.5rem;
+}
+.contact-info{display:flex;flex-direction:column;gap:.6rem;margin-top:1rem}
+.contact-row{display:flex;align-items:center;gap:.7rem;font-size:13px;color:var(--muted)}
+.contact-row strong{color:var(--text);font-weight:500}
+
+footer{
+  text-align:center;padding:2rem;
+  border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+  margin-top:2rem;
+}
+
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;padding:3rem 1.5rem 2rem}
+  .hero-visual{display:none}
+  .nav-links{display:none}
+  section{padding:2.5rem 1.5rem}
+  .contact-box{padding:2rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Anjana <span>KG</span></div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="mailto:anjanakg032@gmail.com" class="hire-btn">Hire Me</a>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag">✦ Available for UAE relocation</div>
+    <h1>Frontend Dev<br>crafting <em>scalable</em><br>web experiences</h1>
+    <p class="hero-sub">4 years building pixel-perfect, high-performance UIs with React.js, Next.js & Angular — across E-commerce, Insurance & Healthcare.</p>
+    <div class="hero-cta">
+      <a href="mailto:anjanakg032@gmail.com" class="btn-primary">Get in Touch</a>
+      <a href="https://github.com/anjanakg032" target="_blank" class="btn-ghost">View GitHub</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Domains</div>
+      </div>
+      <div>
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Components Built</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="avatar-inner">AKG</div>
+    </div>
+    <div class="tag-float tf1">⚡ React.js</div>
+    <div class="tag-float tf2">🎨 Next.js</div>
+    <div class="tag-float tf3">🤖 AI Tools</div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">Frontend Frameworks</div>
+      <div class="skill-tags">
+        <span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Angular</span><span class="tag">Redux</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">TypeScript</span><span class="tag">JavaScript ES6+</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">Styling</div>
+      <div class="skill-tags">
+        <span class="tag">CSS3</span><span class="tag">SASS/SCSS</span><span class="tag">Styled Components</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📦</div>
+      <div class="skill-name">CMS Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">AEM</span><span class="tag">Contentful</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI Developer Tools</div>
+      <div class="skill-tags">
+        <span class="tag">GitHub Copilot</span><span class="tag">ChatGPT</span><span class="tag">Google Gravity</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Tools & Platforms</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span><span class="tag">Jira</span><span class="tag">Postman</span><span class="tag">REST APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Selected work</div>
+  <div class="section-title">Key Projects</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="proj-domain d-ecomm">E-Commerce</span>
+      <div class="proj-title">Global E-Commerce Platform</div>
+      <p class="proj-desc">Large-scale storefront serving millions of users worldwide, with AEM-driven content and real-time catalog management.</p>
+      <div class="proj-tech">
+        <span>React.js</span><span>Next.js</span><span>TypeScript</span><span>AEM</span>
+      </div>
+      <ul class="proj-bullets">
+        <li>Built & maintained product catalog, checkout, and inventory flows</li>
+        <li>Implemented mobile-first responsive design across all devices</li>
+        <li>Used GitHub Copilot to accelerate component development</li>
+      </ul>
+    </div>
+    <div class="project-card">
+      <span class="proj-domain d-insurance">Insurance</span>
+      <div class="proj-title">Insurance Application Portal</div>
+      <p class="proj-desc">End-to-end quote & policy management system with complex validations, multi-step workflows and multi-language support.</p>
+      <div class="proj-tech">
+        <span>React.js</span><span>TypeScript</span><span>Contentful</span>
+      </div>
+      <ul class="proj-bullets">
+        <li>Built multi-step quote workflow with real-time API calculations</li>
+        <li>Integrated Contentful for dynamic, multi-language content</li>
+        <li>Comprehensive client-side form validation system</li>
+      </ul>
+    </div>
+    <div class="project-card">
+      <span class="proj-domain d-health">Healthcare</span>
+      <div class="proj-title">Healthcare Service Platform</div>
+      <p class="proj-desc">Platform connecting families with professional caregivers, featuring rich content management and communications.</p>
+      <div class="proj-tech">
+        <span>React.js</span><span>TypeScript</span>
+      </div>
+      <ul class="proj-bullets">
+        <li>Integrated rich text editor for user communications</li>
+        <li>Cross-browser CSS fixes improving UI consistency</li>
+        <li>Bug resolution improving application stability</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">Career timeline</div>
+  <div class="section-title">Experience</div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-title">Senior Software Engineer</div>
+        <div class="tl-date">Apr 2024 – Present</div>
+      </div>
+      <div class="tl-company">Experion Technologies · Kochi, India</div>
+      <ul class="tl-bullets">
+        <li>Lead frontend development for global E-commerce platform (React.js, Next.js, TypeScript)</li>
+        <li>Manage AEM components for product catalog, checkout & content delivery</li>
+        <li>Leverage GitHub Copilot & ChatGPT to improve sprint velocity</li>
+        <li>Drive Agile sprints with cross-functional Backend, QA & Design teams</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-title">Software Engineer</div>
+        <div class="tl-date">Apr 2023 – Mar 2024</div>
+      </div>
+      <div class="tl-company">Experion Technologies · Kochi, India</div>
+      <ul class="tl-bullets">
+        <li>Built responsive Next.js UI components with mobile-first principles</li>
+        <li>Created reusable React components & custom hooks reducing code duplication</li>
+        <li>Integrated REST APIs for dynamic content & real-time data updates</li>
+        <li>Optimized performance via lazy loading & Redux state management</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-title">Associate Software Engineer</div>
+        <div class="tl-date">Apr 2022 – Mar 2023</div>
+      </div>
+      <div class="tl-company">Experion Technologies · Kochi, India</div>
+      <ul class="tl-bullets">
+        <li>Developed features across E-Commerce, Insurance & Healthcare apps</li>
+        <li>Integrated Contentful CMS for headless content delivery</li>
+        <li>Implemented complex form validations improving data quality</li>
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-header">
+        <div class="tl-title">Software Engineer Trainee</div>
+        <div class="tl-date">Dec 2021 – Mar 2022</div>
+      </div>
+      <div class="tl-company">Experion Technologies · Kochi, India</div>
+      <ul class="tl-bullets">
+        <li>Intensive training in Angular, React.js, JavaScript ES6+ & modern CSS</li>
+        <li>Built demo apps mastering component lifecycle & state management</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Let's work together</div>
+  <div class="contact-box">
+    <div>
+      <h3>Open to<br>UAE opportunities</h3>
+      <p style="color:var(--muted);font-size:13px;margin-top:.5rem">30-day notice period · Visa sponsorship required</p>
+      <div class="contact-info">
+        <div class="contact-row">📧 <strong>anjanakg032@gmail.com</strong></div>
+        <div class="contact-row">📱 <strong>+91 9656880043</strong></div>
+        <div class="contact-row">🔗 <strong>linkedin.com/in/anjanakg032</strong></div>
+        <div class="contact-row">🐙 <strong>github.com/anjanakg032</strong></div>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <a href="mailto:anjanakg032@gmail.com" class="btn-primary" style="font-size:15px;padding:.8rem 2rem">Send a message →</a>
+      <p style="font-size:12px;color:var(--muted);margin-top:1rem">Usually responds within 24 hours</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Anjana KG · Frontend Developer · Built with React.js, Next.js & TypeScript</p>
+  <p style="margin-top:.4rem;opacity:.5">© 2025 · Open to relocate to Dubai, UAE</p>
+</footer>
+
+</body>
+</html>
